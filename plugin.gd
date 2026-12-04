@@ -38,7 +38,7 @@ func _setup():
 	
 	var sp_ins = NamespaceSingleton.get_syntax_plus()
 	if is_instance_valid(sp_ins):
-		var syntax_highlighting_script = _get_script_instance(SyntaxHighlightingPath)
+		var syntax_highlighting_script = _get_script_instance(_resolve(SyntaxHighlightingPath))
 		if is_instance_valid(syntax_highlighting_script):
 			syntax_highlighting_script.set_default_settings()
 			syntax_highlighting_script.set_colors()
@@ -52,7 +52,7 @@ func _setup():
 	
 	var code_comp = NamespaceSingleton.get_code_completion()
 	if is_instance_valid(code_comp):
-		var dec_code_comp_script = NamespaceSingleton.RuntimeExtend.build_from_singleton(DeclarationCodeCompletionPath, "EditorCodeCompletionSingleton", "EditorCodeCompletion")
+		var dec_code_comp_script = NamespaceSingleton.RuntimeExtend.build_from_singleton(_resolve(DeclarationCodeCompletionPath), "EditorCodeCompletionSingleton", "EditorCodeCompletion")
 		if is_instance_valid(dec_code_comp_script):
 			code_comp.register_node(self)
 			declaration_code_completion = dec_code_comp_script.new()
@@ -93,3 +93,10 @@ func _get_script_instance(path:String):
 	if FileAccess.file_exists(path):
 		return load(path)
 	return null
+
+## A relative-paths export rewrites these consts to "./src/plugins/..."; load() would read that
+## from res://, so anchor it on this script's folder instead.
+func _resolve(path:String) -> String:
+	if path.is_relative_path():
+		return get_script().resource_path.get_base_dir().path_join(path).simplify_path()
+	return path

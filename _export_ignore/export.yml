@@ -13,7 +13,7 @@ options:
   include_docs: true
   include_project_license: false
   parser_settings:
-    use_relative_paths: false
+    use_relative_paths: true
     backport_target: 100
     parse_cs:
       namespace_rename: {}
@@ -32,7 +32,7 @@ options:
 exports:
   -
     source: "res://addons/namespace"
-    export_name: "namespace{{version=res://addons/namespace}}"
+    export_name: "namespace"
     export_folder: addons/namespace
     other_transfers:
       - to: src/plugins/.gdignore

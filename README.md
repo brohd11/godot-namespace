@@ -19,6 +19,17 @@ In your project:
 gdaddon install brohd11/godot-namespace/release
 ```
 
+### As a gdsh package
+
+The same release also installs as a [gdsh](https://github.com/brohd11/godot-gdsh-cli) command package,
+outside your project's addons:
+```sh
+gdsh package install namespace
+```
+This gives you only the `namespace build|config|dir` commands, in the gdsh CLI, Editor Console and MCP.
+Syntax highlighting and code completion still need the plugin. Pick one install: if you have both,
+the package's `namespace` command replaces the plugin's.
+
 
 ## How to Use
 
