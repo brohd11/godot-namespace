@@ -13,7 +13,7 @@ options:
   include_docs: true
   include_project_license: false
   parser_settings:
-    use_relative_paths: true
+    use_relative_paths: false
     backport_target: 100
     parse_cs:
       namespace_rename: {}
@@ -32,7 +32,7 @@ options:
 exports:
   -
     source: "res://addons/namespace"
-    export_name: "namespace"
+    export_name: "namespace{{version=res://addons/namespace}}"
     export_folder: addons/namespace
     other_transfers:
       - to: src/plugins/.gdignore
@@ -42,3 +42,23 @@ exports:
         to: src/plugins/
         recursive: true
         ignore_deps: true
+  # Command-only build for `gdsh package install namespace`; the index asset needs a fixed name.
+  # source is a stub dir so cmd/ arrives by transfer and src/ is gathered as dependencies.
+  -
+    source: "res://addons/namespace/_export_ignore/gdsh"
+    export_name: "namespace-gdsh"
+    export_folder: addons/namespace
+    parser_overide_settings:
+      use_relative_paths: true
+    other_transfers:
+      - to: cmd/.gdignore
+      -
+        from: res://addons/namespace/plugin.cfg
+        to: plugin.cfg
+      -
+        from: res://addons/namespace/LICENSE
+        to: LICENSE
+      -
+        from: res://addons/namespace/cmd/
+        to: cmd/
+        recursive: true

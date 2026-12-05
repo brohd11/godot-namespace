@@ -21,8 +21,8 @@ gdaddon install brohd11/godot-namespace/release
 
 ### As a gdsh package
 
-The same release also installs as a [gdsh](https://github.com/brohd11/godot-gdsh-cli) command package,
-outside your project's addons:
+Each release also carries `namespace-gdsh.zip`, a command-only build that installs as a
+[gdsh](https://github.com/brohd11/godot-gdsh-cli) command package, outside your project's addons:
 ```sh
 gdsh package install namespace
 ```
