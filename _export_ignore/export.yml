@@ -48,6 +48,8 @@ exports:
     source: "res://addons/namespace/_export_ignore/gdsh"
     export_name: "namespace-gdsh"
     export_folder: addons/namespace
+    # Ships plugin.cfg for gdsh-pkg but no plugin script, so there is nothing to enable.
+    verify_boot: false
     parser_overide_settings:
       use_relative_paths: true
     other_transfers:
