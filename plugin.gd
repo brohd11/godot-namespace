@@ -63,16 +63,16 @@ func _setup():
 func _exit_tree() -> void:
 	#_unregister_syntax_data()
 	var sp_ins = NamespaceSingleton.get_syntax_plus()
-	if is_instance_valid(sp_ins):
+	if is_instance_valid(sp_ins) and sp_ins.comment_tags.get("#!", {}).has("namespace"):
 		sp_ins.unregister_highlight_callable("#!", "namespace")
 		sp_ins.unregister_node(self)
 	
 	if is_instance_valid(declaration_code_completion):
 		declaration_code_completion.clean_up()
 	
-	var code_comp = NamespaceSingleton.get_code_completion()
-	if is_instance_valid(code_comp):
-		code_comp.unregister_node(self)
+		var code_comp = NamespaceSingleton.get_code_completion()
+		if is_instance_valid(code_comp):
+			code_comp.unregister_node(self)
 	
 	# A leftover cache would be preferred over disk by builds run after disabling.
 	if NamespaceSingleton.instance_valid():
