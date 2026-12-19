@@ -14,19 +14,15 @@ options:
   include_project_license: false
   parser_settings:
     use_relative_paths: false
-    backport_target: 100
-    parse_cs:
-      namespace_rename: {}
+    parse_cs: {}
     parse_gd:
-      replace_editor_interface: false
       optimizer:
         struct_mode: tagged
         inline_mode: tagged
         aggressive: false
         debug_tags: false
-        enabled: true
+        enabled: false
       class_rename_ignore: []
-      backport_string_renames: {}
     parse_tscn: {}
     parse_tres: {}
 exports:
@@ -38,9 +34,12 @@ exports:
       - to: src/plugins/.gdignore
       - to: cmd/.gdignore
       -
-        from: res://addons/namespace/_export_ignore/plugins/
-        to: src/plugins/
-        recursive: true
+        from: res://addons/namespace/_export_ignore/plugins/declaration_code_completion_no_parse.gd
+        to: src/plugins/declaration_code_completion.gd
+        ignore_deps: true
+      -
+        from: res://addons/namespace/_export_ignore/plugins/syntax_highlighting.gd
+        to : src/plugins/syntax_highlighting.gd
         ignore_deps: true
   # Command-only build for `gdsh package install namespace`; the index asset needs a fixed name.
   # source is a stub dir so cmd/ arrives by transfer and src/ is gathered as dependencies.

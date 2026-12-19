@@ -8,6 +8,8 @@ const NamespaceSingleton = preload("res://addons/namespace/src/namespace_singlet
 #const SyntaxHighlighting = preload("res://addons/namespace/_export_ignore/plugins/syntax_highlighting.gd")
 
 const DeclarationCodeCompletionPath = "res://addons/namespace/_export_ignore/plugins/declaration_code_completion.gd"
+const DeclarationCodeCompletionNoParsePath = "res://addons/namespace/_export_ignore/plugins/declaration_code_completion_no_parse.gd"
+
 const SyntaxHighlightingPath = "res://addons/namespace/_export_ignore/plugins/syntax_highlighting.gd"
 
 const PLUGIN_NAME = "Namespace"
@@ -50,9 +52,10 @@ func _setup():
 	
 	# The `namespace` gdsh command needs no registration: hosts find it in cmd/.
 	
+	var dec_comp_path = _get_dec_cc()
 	var code_comp = NamespaceSingleton.get_code_completion()
-	if is_instance_valid(code_comp):
-		var dec_code_comp_script = NamespaceSingleton.RuntimeExtend.build_from_singleton(DeclarationCodeCompletionPath, "EditorCodeCompletionSingleton", "EditorCodeCompletion")
+	if is_instance_valid(code_comp) and dec_comp_path != "":
+		var dec_code_comp_script = NamespaceSingleton.RuntimeExtend.build_from_singleton(dec_comp_path, "EditorCodeCompletionSingleton", "EditorCodeCompletion")
 		if is_instance_valid(dec_code_comp_script):
 			code_comp.register_node(self)
 			declaration_code_completion = dec_code_comp_script.new()
@@ -93,3 +96,11 @@ func _get_script_instance(path:String):
 	if FileAccess.file_exists(path):
 		return load(path)
 	return null
+
+func _get_dec_cc() -> String:
+	if FileAccess.file_exists(DeclarationCodeCompletionNoParsePath):
+		return DeclarationCodeCompletionNoParsePath
+	elif FileAccess.file_exists(DeclarationCodeCompletionPath):
+		return DeclarationCodeCompletionPath
+	return ""
+	
