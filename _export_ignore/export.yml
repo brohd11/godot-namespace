@@ -35,7 +35,7 @@ exports:
       - to: cmd/.gdignore
       -
         from: res://addons/namespace/_export_ignore/plugins/declaration_code_completion_no_parse.gd
-        to: src/plugins/declaration_code_completion.gd
+        to: src/plugins/declaration_code_completion_no_parse.gd
         ignore_deps: true
       -
         from: res://addons/namespace/_export_ignore/plugins/syntax_highlighting.gd
